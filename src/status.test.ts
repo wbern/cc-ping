@@ -486,7 +486,7 @@ describe("formatStatusLine", () => {
   it("censors handle when censor option is true", () => {
     const line = formatStatusLine(
       {
-        handle: "qvazzler@gmail.com",
+        handle: "username@example.com",
         configDir: "/tmp/q",
         lastPing: null,
         windowStatus: "unknown",
@@ -496,8 +496,8 @@ describe("formatStatusLine", () => {
       },
       { censor: true },
     );
-    expect(line).toContain("q·······@g····.com");
-    expect(line).not.toContain("qvazzler");
+    expect(line).toContain("u·······@e······.com");
+    expect(line).not.toContain("username");
   });
 
   it("censors duplicateOf when censor option is true", () => {
@@ -521,7 +521,7 @@ describe("formatStatusLine", () => {
 
 describe("censorHandle", () => {
   it("masks email handles keeping first char and TLD", () => {
-    expect(censorHandle("qvazzler@gmail.com")).toBe("q·······@g····.com");
+    expect(censorHandle("username@example.com")).toBe("u·······@e······.com");
   });
 
   it("masks domain-style handles keeping first char and TLD", () => {
